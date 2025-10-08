@@ -15,7 +15,7 @@ import Link from "next/link";
 
 // Navigation links array to be used in both desktop and mobile menus
 const navigationLinks = [
-  { href: "/", label: "Home", active: true },
+  { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/blogs", label: "Blogs" },
   { href: "/contact", label: "Contact" },
@@ -23,8 +23,8 @@ const navigationLinks = [
 
 export default function Navbar() {
   return (
-    <header className="border px-4 md:px-6 bg-black text-white w-[1400px]  mx-auto p-4 rounded-[100px] mt-6">
-      <div className="flex  h-16 items-center justify-between gap-4">
+    <header className=" fixed top-[10px] left-1/2 -translate-x-1/2 border md:px-6  text-white lg:w-[1400px] md:w-fit  mx-auto px-4 py-1 rounded-[100px] mt-6 z-50 bg-gray-300/20">
+      <div className="flex  h-16 items-center justify-between gap-6">
         {/* Mobile menu trigger */}
         <Popover>
           <PopoverTrigger asChild>
@@ -68,7 +68,7 @@ export default function Navbar() {
                     <NavigationMenuLink
                       href={link.href}
                       className="py-1.5"
-                      active={link.active}
+                      // active={link.active}
                     >
                       {link.label}
                     </NavigationMenuLink>
@@ -80,7 +80,7 @@ export default function Navbar() {
         </Popover>
         {/* Main nav */}
         <div className=" w-full flex items-center justify-between gap-6">
-          <Link href="/" className="text-primary hover:text-primary/90">
+          <Link href="/">
             <Logo />
           </Link>
           {/* Navigation menu */}
@@ -89,7 +89,7 @@ export default function Navbar() {
               {navigationLinks.map((link, index) => (
                 <NavigationMenuItem key={index}>
                   <NavigationMenuLink
-                    active={link.active}
+                    // active={link.active}
                     href={link.href}
                     className=" py-1.5 font-medium"
                   >

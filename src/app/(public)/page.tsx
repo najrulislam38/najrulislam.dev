@@ -1,9 +1,9 @@
+import Hero from "@/components/modules/Home/Hero";
+
 export default function Home() {
   return (
-    <div>
-      <h1 className=" text-5xl text-center">
-        Hello world, I am from Bangladesh.
-      </h1>
-    </div>
+    <main>
+      <Hero />
+    </main>
   );
 }
