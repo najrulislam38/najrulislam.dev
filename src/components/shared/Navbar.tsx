@@ -1,3 +1,4 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -13,6 +14,8 @@ import {
 import Logo from "./Logo";
 import Link from "next/link";
 import logo from "./../../assets/images/logo.png";
+import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 
 // Navigation links array to be used in both desktop and mobile menus
 const navigationLinks = [
@@ -23,8 +26,32 @@ const navigationLinks = [
 ];
 
 export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 100) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className=" fixed top-[10px] left-1/2 -translate-x-1/2 border md:px-6  text-white lg:w-[1400px] md:w-fit  mx-auto px-4 py-1 rounded-[100px] mt-6 z-50 bg-gray-300/20">
+    <motion.header
+      className="fixed top-[20px] left-1/2 -translate-x-1/2 border text-white mx-auto px-4 py-1 rounded-[100px] z-50"
+      animate={{
+        width: scrolled ? "fit-content" : "1400px",
+        backgroundColor: scrolled
+          ? "rgba(11, 158, 140, 0.9)"
+          : "rgba(255,255,255,0.2)",
+      }}
+      transition={{ duration: 1, ease: "easeInOut" }}
+    >
       <div className="flex  h-16 items-center justify-between gap-6">
         {/* Mobile menu trigger */}
         <Popover>
@@ -112,6 +139,6 @@ export default function Navbar() {
           </div>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }
