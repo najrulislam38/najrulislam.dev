@@ -1,10 +1,9 @@
-import Image from "next/image";
-import logo from "./../../assets/images/logo.png";
+import Image, { StaticImageData } from "next/image";
 
-export default function Logo() {
+export default function Logo({ location }: { location: StaticImageData }) {
   return (
     <div className="max-w-[100px]">
-      <Image src={logo} alt="logo" />
+      <Image src={location} alt="logo" />
     </div>
   );
 }

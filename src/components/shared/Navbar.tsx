@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/popover";
 import Logo from "./Logo";
 import Link from "next/link";
+import logo from "./../../assets/images/logo.png";
 
 // Navigation links array to be used in both desktop and mobile menus
 const navigationLinks = [
@@ -81,7 +82,7 @@ export default function Navbar() {
         {/* Main nav */}
         <div className=" w-full flex items-center justify-between gap-6">
           <Link href="/">
-            <Logo />
+            <Logo location={logo} />
           </Link>
           {/* Navigation menu */}
           <NavigationMenu className="max-md:hidden">

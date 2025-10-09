@@ -1,10 +1,11 @@
 import Container from "@/components/shared/Container";
 import Image from "next/image";
-import heroImage from "./../../../assets/images/najrul-photo-1.png";
+import heroImage from "./../../../..//assets/images/najrul-photo-1.png";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Star } from "lucide-react";
-import { Card } from "@/components/ui/card";
+
+import HeroCard from "./HeroCard";
+import TypeText from "./TypeText";
 
 export default function Hero() {
   return (
@@ -22,15 +23,14 @@ export default function Hero() {
                   I am Md. Najrul Islam
                 </h1>
 
-                <h3 className="text-3xl lg:text-4xl font-bold">
-                  Full Stack Developer
-                </h3>
+                <TypeText />
                 <p className="mt-10 mb-16 text-gray-200">
                   I’m a Full-Stack Web Developer who turns ideas into scalable
                   digital products. I create sleek frontends and strong
                   backends. I build fast, responsive, and modern web solutions
                   that deliver results.
                 </p>
+
                 <div className="flex gap-6">
                   <Link href={"/contact"} className="cursor-pointer">
                     <Button className="px-8 py-5 border rounded-[100px] bg-gray-400/20 cursor-pointer hover:text-gray-700 hover:bg-gray-100 hover:transition-all hover:duration-500">
@@ -43,26 +43,7 @@ export default function Hero() {
                   </Button>
                 </div>
 
-                <Card className="hidden  absolute -bottom-44 left-10 lg:flex items-center gap-3 rounded-2xl bg-white/10  px-4 py-3 text-white border-none  shadow-md w-fit mt-10">
-                  <div className="flex items-center space-x-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        size={16}
-                        className="fill-white text-white"
-                      />
-                    ))}
-
-                    <span className="text-sm font-semibold">39+</span>
-                  </div>
-
-                  <div className="flex  leading-tight">
-                    <span className="text-sm text-white/80">
-                      80% of learners report improved <br />
-                      career readiness after using Coach.
-                    </span>
-                  </div>
-                </Card>
+                <HeroCard />
               </div>
             </div>
 
