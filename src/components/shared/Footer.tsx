@@ -138,9 +138,14 @@ export default function Footer() {
             </div>
 
             <div>
-              <p className="font-medium text-lg">Resources</p>
+              <p className="font-medium text-lg">Quick Links</p>
 
-              <ul className="mt-6 space-y-4 ">
+              <ul className="mt-4 space-y-2">
+                <li>
+                  <Link href="#" className=" transition hover:opacity-75">
+                    Home
+                  </Link>
+                </li>
                 <li>
                   <Link href="/blogs" className=" transition hover:opacity-75">
                     Blogs & Article
@@ -156,47 +161,34 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link href="#" className=" transition hover:opacity-75">
-                    Integrations
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className=" transition hover:opacity-75">
-                    SEO Optimisation
+                    Contact
                   </Link>
                 </li>
               </ul>
             </div>
-
+            {/* Services */}
             <div>
-              <p className="font-medium text-lg">Company</p>
-
-              <ul className="mt-6 space-y-4 ">
-                <li>
-                  <Link href="#" className=" transition hover:opacity-75">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#" className=" transition hover:opacity-75">
-                    Terms and conditions
-                  </Link>
-                </li>
+              <h4 className="font-medium text-lg">Services</h4>
+              <ul className="mt-4 space-y-2 ">
+                <li>Web Development</li>
+                <li>Responsive Layout</li>
+                <li>SEO Base Web Application</li>
               </ul>
             </div>
-
             <div>
               <p className="font-medium text-lg">Contact</p>
 
-              <ul className="pt-6 space-y-4 ">
+              <ul className="pt-4 space-y-2">
                 <li>Address: Joypurhat, Bangladesh.</li>
-                <li>Email: najrulislam.devo@gmail.com</li>
+                <li className="text-sm">Email: najrulislam.devo@gmail.com</li>
                 <li>Phone: +8801771523757</li>
               </ul>
             </div>
           </div>
 
-          <p className="text-center border-t ">
-            &copy; 2022. Company Name. All rights reserved.
+          <p className="text-center border-t text-sm py-4">
+            &copy; {new Date().getFullYear()}. All rights reserved by Najrul
+            Islam.
           </p>
         </div>
       </Container>

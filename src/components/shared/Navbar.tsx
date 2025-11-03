@@ -16,6 +16,7 @@ import Link from "next/link";
 import logo from "./../../assets/images/logo.png";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { usePathname } from "next/navigation";
 
 // Navigation links array to be used in both desktop and mobile menus
 const navigationLinks = [
@@ -28,9 +29,12 @@ const navigationLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
+  const pathname = usePathname();
+
+  console.log(pathname);
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 100) {
+      if (window.scrollY > 10 && pathname === "/") {
         setScrolled(true);
       } else {
         setScrolled(false);
@@ -52,7 +56,7 @@ export default function Navbar() {
       }}
       transition={{ duration: 1, ease: "easeInOut" }}
     >
-      <div className="flex  h-16 items-center justify-between gap-6">
+      <div className="flex h-16 items-center justify-between gap-6">
         {/* Mobile menu trigger */}
         <Popover>
           <PopoverTrigger asChild>
